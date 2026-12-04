@@ -181,6 +181,8 @@ class aes256
 	   !std::isxdigit(static_cast<unsigned char>(substring[1])))
 	  return std::vector<uint8_t> ();
 
+	errno = 0;
+
 	auto const value = strtol(substring.c_str(), &endptr, 16);
 
 	if(*endptr != '\0' ||
